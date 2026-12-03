@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101116" />
+  <title>VELOOP Rewards — XP Catcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="back-link" href="#levels" id="levelsShortcut" aria-label="View levels">✦</a>
+      <div class="game-heading">
+        <div class="header-eyebrow-row"><span class="eyebrow" id="headerEyebrow">VELOOP REWARDS ARCADE</span><span class="header-rank-chip"><span>RANK</span><strong id="headerRank">01</strong></span></div>
+        <h1>XP CATCHER <button class="info-button" id="infoButton" aria-label="Game rules">i</button></h1>
+        <p id="headerSubtitle">Catch XP orbs and VE coins. Score high to earn rewards!</p>
+      </div>
+      <div class="header-meta">
+        <div class="timer-pill" id="timerPill"><span class="timer-icon">◷</span><span class="timer-copy"><small>ROUND TIME</small><strong id="timer">01:00</strong></span></div>
+        <div class="header-context" id="headerContext"><i></i><span id="headerContextText">READY WHEN YOU ARE</span></div>
+      </div>
+    </header>
+
+    <nav class="page-nav" aria-label="Game navigation">
+      <button class="nav-tab active" id="navPlay" type="button" aria-current="page"><span>01</span> Play</button>
+      <button class="nav-tab" id="navLevels" type="button"><span>02</span> Levels <b id="navLevelBadge">01</b></button>
+    </nav>
+
+    <section class="levels-page hidden" id="levelsPage" aria-labelledby="levelsTitle">
+      <div class="levels-hero">
+        <div class="levels-hero-copy">
+          <div class="hero-kicker"><span class="hero-live-dot"></span><span class="eyebrow">YOUR ARCADE JOURNEY</span></div>
+          <h2 id="levelsTitle">Your next rank is<br><span>within reach.</span></h2>
+          <p>Catch XP orbs, VE coins, and gems. Every point you score moves your rank forward.</p>
+          <div class="hero-progress-copy">
+            <span class="rank-pill"><span class="rank-spark">✦</span> <span>RANK <span id="heroRankName">Rookie</span></span></span>
+            <span id="heroProgressLabel" aria-live="polite">0 / 2,000 rank XP</span>
+          </div>
+          <div class="hero-progress-track" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="heroProgressBar"></div></div>
+          <div class="hero-progress-ends"><span id="heroProgressStart">0 XP</span><span id="heroProgressEnd">2,000 XP</span></div>
+        </div>
+        <div class="hero-emblem" id="heroEmblem" aria-label="Current rank badge">
+          <span class="emblem-orbit emblem-orbit-one"></span><span class="emblem-orbit emblem-orbit-two"></span>
+          <span class="emblem-glyph" id="heroLevelNumber">01</span>
+          <small>YOUR RANK</small>
+        </div>
+        <div class="hero-stats">
+          <div><span>CAREER RANK XP</span><strong id="heroTotalXP">0</strong></div>
+          <div class="next-rank-stat"><span id="heroNextLabel">NEXT RANK</span><strong id="heroNextRank">Runner</strong><small id="nextRankRequirement">2,000 XP to unlock</small></div>
+          <button class="primary-button" id="levelsPlayButton" type="button">Play a round <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="levels-heading">
+        <div><span class="eyebrow">THE RANK LADDER</span><h2>The road to Legend</h2></div>
+        <span class="roadmap-caption">Earn score in 60-second catcher rounds</span>
+      </div>
+      <div class="level-grid" id="levelGrid" aria-label="Five-rank progression roadmap">
+        <article class="rank-card" data-rank="1">
+          <div class="rank-card-top"><span class="rank-number">01</span><span class="rank-status"></span></div>
+          <div class="rank-icon rank-icon-one" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="rookieBadgeGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff971"/><stop offset="34%" stop-color="#ffb521"/><stop offset="68%" stop-color="#ff4f70"/><stop offset="100%" stop-color="#bd41ff"/></linearGradient></defs><path class="badge-back" d="M50 5 88 27v45L50 95 12 72V27Z"/><path class="badge-face" d="m50 13 30 18v36L50 85 20 67V31Z"/><path class="badge-detail" d="m50 23 19 11v22L50 67 31 56V34Z"/><path class="badge-mark" d="m50 32 4.8 12.1L68 45l-10 8.3 3.2 12.5L50 59l-11.2 6.8L42 53.3 32 45l13.2-.9Z"/></svg></div>
+          <span class="rank-kicker">FIRST STEPS</span><h3>Rookie</h3><p>Your first catch starts the climb.</p>
+          <div class="rank-reward"><span>✧</span> Entry rank <span class="rank-threshold">0 XP</span></div>
+        </article>
+        <article class="rank-card" data-rank="2">
+          <div class="rank-card-top"><span class="rank-number">02</span><span class="rank-status"></span></div>
+          <div class="rank-icon rank-icon-two" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="runnerBadgeGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#70ffff"/><stop offset="34%" stop-color="#27c7ff"/><stop offset="68%" stop-color="#497aff"/><stop offset="100%" stop-color="#d04cff"/></linearGradient></defs><path class="badge-back" d="M50 5 88 27v45L50 95 12 72V27Z"/><path class="badge-face" d="M50 12a38 38 0 1 1 0 76 38 38 0 0 1 0-76Z"/><path class="badge-detail" d="M50 22a28 28 0 1 1 0 56 28 28 0 0 1 0-56Z"/><path class="badge-mark" d="m32 60 12-27 4 17 20-10-12 27-4-17Z"/><circle class="badge-stud" cx="50" cy="50" r="4"/></svg></div>
+          <span class="rank-kicker">FIND YOUR FLOW</span><h3>Runner</h3><p>Build momentum, one round at a time.</p>
+          <div class="rank-reward"><span>✧</span> Unlocks at <span class="rank-threshold">2,000 XP</span></div>
+        </article>
+        <article class="rank-card" data-rank="3">
+          <div class="rank-card-top"><span class="rank-number">03</span><span class="rank-status"></span></div>
+          <div class="rank-icon rank-icon-three" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="eliteBadgeGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#eaff52"/><stop offset="34%" stop-color="#6bff55"/><stop offset="68%" stop-color="#10e6a1"/><stop offset="100%" stop-color="#31ccff"/></linearGradient></defs><path class="badge-back" d="M50 5 91 50 50 95 9 50Z"/><path class="badge-face" d="M50 15 82 50 50 85 18 50Z"/><path class="badge-detail" d="m50 25 22 25-22 25-22-25Z"/><path class="badge-mark" d="M50 34 62 50 50 66 38 50Z"/><path class="badge-stud" d="m50 42 6 8-6 8-6-8Z"/></svg></div>
+          <span class="rank-kicker">RAISE THE BAR</span><h3>Elite</h3><p>Sharp catches set you apart.</p>
+          <div class="rank-reward"><span>✧</span> Unlocks at <span class="rank-threshold">4,000 XP</span></div>
+        </article>
+        <article class="rank-card" data-rank="4">
+          <div class="rank-card-top"><span class="rank-number">04</span><span class="rank-status"></span></div>
+          <div class="rank-icon rank-icon-four" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="championBadgeGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffdc40"/><stop offset="34%" stop-color="#ff535c"/><stop offset="68%" stop-color="#ff2e9c"/><stop offset="100%" stop-color="#ab42ff"/></linearGradient></defs><path class="badge-back" d="M50 6 85 18v30c0 21-14 37-35 47C29 85 15 69 15 48V18Z"/><path class="badge-face" d="M50 16 76 25v23c0 16-10 28-26 37-16-9-26-21-26-37V25Z"/><path class="badge-detail" d="M50 25 68 31v17c0 11-7 20-18 27-11-7-18-16-18-27V31Z"/><path class="badge-mark" d="m50 34 5 10 11 1.6-8 7.7 2 11-10-5.3-10 5.3 2-11-8-7.7 11-1.6Z"/></svg></div>
+          <span class="rank-kicker">BUILT TO LEAD</span><h3>Champion</h3><p>Consistency earns the crown.</p>
+          <div class="rank-reward"><span>✧</span> Unlocks at <span class="rank-threshold">6,000 XP</span></div>
+        </article>
+        <article class="rank-card" data-rank="5">
+          <div class="rank-card-top"><span class="rank-number">05</span><span class="rank-status"></span></div>
+          <div class="rank-icon rank-icon-five" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="legendBadgeGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff70e7"/><stop offset="34%" stop-color="#c341ff"/><stop offset="68%" stop-color="#7650ff"/><stop offset="100%" stop-color="#39d9ff"/></linearGradient></defs><path class="badge-back" d="m50 4 12 22 25-8-5 25 20 12-22 13 2 26-26-8-18 20-10-25-26-1 12-23L0 40l25-9 4-25 21 15Z"/><path class="badge-face" d="m50 16 9 17 19-6-4 19 15 9-17 10 2 19-20-6-14 15-8-19-20-1 9-17L8 43l19-7 3-19 16 11Z"/><path class="badge-detail" d="m50 27 7 14 16-2-9 12 6 15-15-6-12 10 1-16-13-9 16-3Z"/><path class="badge-mark" d="m50 35 4 10 11 .8-8.5 7 2.8 10.5L50 57l-9.3 6.3L43.5 53l-8.5-7 11-.8Z"/></svg></div>
+          <span class="rank-kicker">THE SUMMIT</span><h3>Legend</h3><p>Reach the top. Make it yours.</p>
+          <div class="rank-reward"><span>✧</span> Unlocks at <span class="rank-threshold">8,000 XP</span></div>
+        </article>
+      </div>
+      <div class="levels-footnote"><span>ⓘ</span> Rank XP follows the points you score each round. Catch XP orbs (+10), VE coins (+5), and gems (+15); miss 10 items or reach 60 seconds to end a round. Gem milestones are tracked in Collector's Journey. Progress is saved on this device; rewards are demo-only.</div>
+      <footer>VELOOP REWARDS <span>•</span> PLAY. PROGRESS. UNLOCK.</footer>
+    </section>
+
+    <section class="level-up-modal hidden" id="levelUpModal" role="dialog" aria-modal="true" aria-labelledby="levelUpTitle" aria-describedby="levelUpDescription">
+      <div class="level-up-card">
+        <div class="level-up-emblem">✦</div>
+        <span class="eyebrow">RANK PROMOTED</span>
+        <h2 id="levelUpTitle">New level reached!</h2>
+        <p class="level-up-rank"><span id="levelUpNumber">02</span><span id="levelUpRankName">Runner</span></p>
+        <p id="levelUpDescription">You earned your next rank. Keep the momentum going.</p>
+        <button class="primary-button full-button" id="levelUpContinue">Continue to results <span>→</span></button>
+      </div>
+    </section>
+
+    <div id="gamePage">
+    <section class="game-card" aria-label="XP Catcher game">
+      <div class="game-topline">
+        <span><i class="live-dot"></i> SKILL CHALLENGE</span>
+        <span id="gameStatus">READY TO PLAY</span>
+      </div>
+
+      <div class="game-stage">
+        <aside class="level-sidebar" aria-label="Current level progress">
+          <div class="sidebar-heading"><span class="eyebrow">YOUR RANK</span><span class="sidebar-live"><i class="live-dot"></i> LIVE</span></div>
+          <div class="rank-summary">
+            <div class="rank-gauge" id="rankGauge" role="meter" aria-label="Progress through current rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% progress">
+              <span class="sidebar-level-number" id="level">1</span>
+              <span class="rank-gauge-label">LEVEL</span>
+            </div>
+            <div class="rank-details">
+              <div class="sidebar-level-name" id="levelName">Rookie</div>
+              <div class="sidebar-xp-label"><span>TOTAL XP</span><strong id="sidebarTotalXP">0</strong></div>
+              <small class="sidebar-progress" id="levelProgress">0 / 2,000 points</small>
+              <div class="sidebar-next-rank"><span>UP NEXT</span><strong id="sidebarNextRank">Runner</strong></div>
+            </div>
+            <button class="sidebar-levels-button" id="sidebarLevelsButton" type="button">View all levels <span>→</span></button>
+          </div>
+          <ol class="rank-progression" id="rankProgression" aria-label="Rank progression">
+            <li class="rank-step is-current" data-rank="1" aria-current="step"><span class="rank-step-badge"><span>01</span></span><span class="rank-step-name">Rookie</span></li>
+            <li class="rank-step is-locked" data-rank="2"><span class="rank-step-badge"><span>02</span></span><span class="rank-step-name">Runner</span></li>
+            <li class="rank-step is-locked" data-rank="3"><span class="rank-step-badge"><span>03</span></span><span class="rank-step-name">Elite</span></li>
+            <li class="rank-step is-locked" data-rank="4"><span class="rank-step-badge"><span>04</span></span><span class="rank-step-name">Champion</span></li>
+            <li class="rank-step is-locked" data-rank="5"><span class="rank-step-badge"><span>05</span></span><span class="rank-step-name">Legend</span></li>
+          </ol>
+        </aside>
+        <div class="playfield" id="playfield">
+          <div class="ambient ambient-one"></div>
+          <div class="ambient ambient-two"></div>
+          <div class="start-overlay" id="startOverlay">
+            <div class="start-emblem">✦</div>
+            <h2>Ready, catcher?</h2>
+            <p>Move your basket and collect as many falling rewards as you can.</p>
+            <ul class="quick-rules">
+              <li><span class="orb xp-orb">XP</span> XP orb <b>+10 points</b></li>
+              <li><span class="orb ve-orb">V</span> VE coin <b>+5 points</b></li>
+              <li><span class="orb gem-orb">◆</span> Gem <b>+15 points</b></li>
+            </ul>
+            <button class="primary-button" id="startButton">Start challenge <span>→</span></button>
+          </div>
+          <div class="pause-overlay hidden" id="pauseOverlay">
+            <h2>Paused</h2>
+            <p>Take a breath. Your challenge is waiting.</p>
+            <button class="primary-button" id="resumeButton">Resume</button>
+          </div>
+          <div class="basket" id="basket" aria-label="Catcher basket">
+            <div class="basket-glow"></div>
+            <div class="basket-rim"></div>
+            <div class="basket-body"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="score-box">
+          <span class="metric-label">YOUR SCORE</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="caught-box">
+          <span class="metric-label">CAUGHT</span>
+          <strong id="caught">0</strong>
+        </div>
+        <div class="missed-box">
+          <span class="metric-label">MISSED</span>
+          <strong id="missed">0/10</strong>
+        </div>
+        <button class="pause-button" id="pauseButton" disabled aria-label="Pause game">Ⅱ</button>
+      </div>
+      <div class="mobile-hint">Move the basket with your finger, mouse, or ← → keys</div>
+    </section>
+
+    <section class="reward-strip">
+      <div class="reward-item"><span class="reward-icon coin">V</span><div><strong id="veReward">+0 VEs</strong><small>Demo reward</small></div></div>
+      <div class="reward-divider"></div>
+      <div class="reward-item"><span class="reward-icon rocket">↗</span><div><strong id="xpReward">+0 XP</strong><small>Experience points</small></div></div>
+      <div class="reward-note">Rewards shown are prototype values only.</div>
+    </section>
+
+    <section class="gem-achievements" aria-labelledby="gemAchievementsTitle">
+      <div class="achievement-header">
+        <div>
+          <span class="eyebrow">COLLECTOR'S JOURNEY</span>
+          <h2 id="gemAchievementsTitle">Gem achievements</h2>
+          <p>Every gem brings you closer to a new milestone.</p>
+        </div>
+        <div class="gem-total">
+          <span class="gem-total-icon">◆</span>
+          <div><strong id="totalGems">0</strong><small>GEMS CAUGHT</small></div>
+        </div>
+      </div>
+      <div class="achievement-list">
+        <article class="gem-achievement" data-gem-goal="50" data-achievement="first-spark" data-unlock-kicker="FIRST SPARK · 50 GEMS" data-unlock-description="Fifty gems collected. Your journey as a gem hunter begins!">
+          <span class="achievement-badge">✧</span>
+          <div class="achievement-info"><strong>First Spark</strong><small>Catch 50 gems</small></div>
+          <div class="achievement-progress"><strong class="achievement-count">0 / 50</strong><div><i></i></div></div>
+          <span class="achievement-state">LOCKED</span>
+        </article>
+        <article class="gem-achievement" data-gem-goal="150" data-achievement="gem-seeker" data-unlock-kicker="GEM SEEKER · 150 GEMS" data-unlock-description="One hundred and fifty gems collected. Your keen eye is paying off—keep searching!">
+          <span class="achievement-badge">◈</span>
+          <div class="achievement-info"><strong>Gem Seeker</strong><small>Catch 150 gems</small></div>
+          <div class="achievement-progress"><strong class="achievement-count">0 / 150</strong><div><i></i></div></div>
+          <span class="achievement-state">LOCKED</span>
+        </article>
+        <article class="gem-achievement" data-gem-goal="300" data-achievement="crystal-keeper" data-unlock-kicker="CRYSTAL KEEPER · 300 GEMS" data-unlock-description="Three hundred gems secured. Your collection is becoming something special.">
+          <span class="achievement-badge">❖</span>
+          <div class="achievement-info"><strong>Crystal Keeper</strong><small>Catch 300 gems</small></div>
+          <div class="achievement-progress"><strong class="achievement-count">0 / 300</strong><div><i></i></div></div>
+          <span class="achievement-state">LOCKED</span>
+        </article>
+        <article class="gem-achievement" data-gem-goal="500" data-achievement="gem-legend" data-unlock-kicker="GEM LEGEND · 500 GEMS" data-unlock-description="Five hundred gems! You have reached the pinnacle of the collector's journey.">
+          <span class="achievement-badge">✦</span>
+          <div class="achievement-info"><strong>Gem Legend</strong><small>Catch 500 gems</small></div>
+          <div class="achievement-progress"><strong class="achievement-count">0 / 500</strong><div><i></i></div></div>
+          <span class="achievement-state">LOCKED</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="leaderboard-card">
+      <div class="leaderboard-head">
+        <div><span class="eyebrow">LOCAL SCORES</span><h2>Leaderboard</h2></div>
+        <button class="secondary-button" id="clearLeaderboard">Clear</button>
+      </div>
+      <ol class="leaderboard-list" id="leaderboardList">
+        <li class="leaderboard-empty">No completed rounds yet</li>
+      </ol>
+    </section>
+
+    <section class="bottom-actions">
+      <button class="secondary-button" id="howToPlay">How to play</button>
+      <button class="secondary-button" id="resetButton">Reset game</button>
+    </section>
+    <footer>© 2026 VELOOP REWARDS <span>•</span> PLAY. PROGRESS. UNLOCK.</footer>
+    </div>
+  </main>
+
+  <dialog id="rulesDialog">
+    <div class="dialog-head"><span class="eyebrow">GAME GUIDE</span><button class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+    <h2>How to play</h2>
+    <p>Catch the falling reward objects in your basket within 60 seconds. Miss 10 items and the game is over.</p>
+    <div class="rule-line"><span class="orb xp-orb">XP</span><div><b>XP Orb</b><small>10 points per catch</small></div></div>
+    <div class="rule-line"><span class="orb ve-orb">V</span><div><b>VE Coin</b><small>5 points per catch</small></div></div>
+    <div class="rule-line"><span class="orb gem-orb">◆</span><div><b>Gem</b><small>15 points per catch</small></div></div>
+    <p class="fine-print">Each round lasts 60 seconds. Missing 10 items ends the game. This is a frontend demo: points and rewards are stored only in this browser session and are not credited to a real VELOOP account.</p>
+    <button class="primary-button full-button" id="dialogGotIt">Got it</button>
+  </dialog>
+
+  <section class="result-modal hidden" id="resultModal" aria-live="polite">
+    <div class="result-card">
+      <div class="confetti-mark">✦</div>
+      <span class="eyebrow" id="resultEyebrow">CHALLENGE COMPLETE</span>
+      <h2 id="resultTitle">Nice catching!</h2>
+      <p class="result-subtitle">Your final score</p>
+      <strong class="final-score" id="finalScore">0</strong>
+      <div class="result-rewards">
+        <div><strong id="finalXP">+0 XP</strong><small>Experience</small></div>
+        <div><strong id="finalVE">+0 VEs</strong><small>Demo reward</small></div>
+      </div>
+      <p class="level-up-message" id="levelUpMessage">0 XP until Level 2</p>
+      <p class="result-message" id="resultMessage">Every round helps you sharpen your skills.</p>
+      <button class="primary-button full-button" id="playAgain">Play again <span>↻</span></button>
+      <button class="text-button" id="closeResult">Back to game</button>
+      <small class="demo-disclaimer">Prototype only — no real rewards are issued.</small>
+    </div>
+  </section>
+
+  <dialog class="achievement-modal" id="achievementModal" aria-labelledby="achievementModalTitle" aria-describedby="achievementModalDescription">
+    <div class="achievement-dialog">
+      <div class="achievement-dialog-spark" aria-hidden="true"><span id="achievementModalIcon">✧</span></div>
+      <span class="eyebrow" id="achievementModalKicker">ACHIEVEMENT UNLOCKED</span>
+      <h2 id="achievementModalTitle">New achievement!</h2>
+      <p id="achievementModalDescription"></p>
+      <div class="achievement-dialog-total"><span>GEMS IN YOUR COLLECTION</span><strong id="achievementModalTotal">1</strong></div>
+      <button class="primary-button full-button" id="achievementModalContinue" type="button">Continue challenge <span>→</span></button>
+      <small class="achievement-dialog-note">Milestone saved on this device</small>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
